@@ -39,22 +39,35 @@ Qt版本建议使用Qt5.9.6以及上，建议保持最新。<br/>
 下载地址: https://download.qt.io/archive/qt/
 
 #### 其他第三方库
-* [EventBus](https://github.com/greenrobot/EventBus) 主要用于插件间数据传输。项目中包含源码。
-* [zlib](http://chaocc.wang/package/zlib1211.zip) 建议使用 1211 版本, 链接为下载地址, Windows版本已经提供编译好的lib(https://github.com/startalkIM/startalk_pc/tree/master/Depends/zlib )，其他平台需要自己编译。
-* [openssl](http://chaocc.wang/package/openssl-1.1.1.tar.gz) 建议使用 1.1.1 版本, 链接为下载地址, Windows版本已经提供编译好的dll(https://github.com/startalkIM/startalk_pc/tree/master/Depends/openssl ), 其他平台需要自己编译。
-* [libcurl](http://chaocc.wang/package/curl-7.61.0.zip) http组件, 链接为下载地址, Windows版本已经提供编译好的dll(https://github.com/startalkIM/startalk_pc/tree/master/Depends/curl ), 其他平台需要自己编译。
-* [protobuf](http://chaocc.wang/package/protobuf-2.6.1.zip) 建议使用2.6.1版本。链接为下载地址, Windows版本已经提供编译好的dll(https://github.com/startalkIM/startalk_pc/tree/master/Depends/protobuf ), 其他平台需要自己编译。
-* [qzxing](https://github.com/ftylitak/qzxing) 主要用于二维码生成与识别。项目包含源码, 源码有部分修改。
-* [quazip](https://github.com/stachenov/quazip) 主要用于压缩、解压文件。项目包含源码, 源码有部分修改。
-* [cJson](https://github.com/DaveGamble/cJSON) 主要用于json处理, 项目包含源码。
-* [breakpad](https://github.com/google/breakpad) 主要用于崩溃反馈与分析, 项目包含源码, 源码有部分修改。
+* [EventBus](https://github.com/greenrobot/EventBus) <br/>主要用于插件间数据传输。项目中包含源码。
+* [zlib](http://chaocc.wang/package/zlib1211.zip) <br/>
+  主要用于压缩, 建议使用 1211 版本, 链接为下载地址。<br/> 
+  [Windows版本](https://github.com/startalkIM/startalk_pc/tree/master/Depends/zlib)已经提供编译好的lib，其他平台需要自己编译。
+* [openssl](http://chaocc.wang/package/openssl-1.1.1.tar.gz) <br/>
+  建议使用 1.1.1 版本, 链接为下载地址。<br/>
+  [Windows版本](https://github.com/startalkIM/startalk_pc/tree/master/Depends/openssl)已经提供编译好的dll, 其他平台需要自己编译。
+* [libcurl](http://chaocc.wang/package/curl-7.61.0.zip) <br/>
+  http组件, 链接为下载地址。<br/>
+  [Windows版本](https://github.com/startalkIM/startalk_pc/tree/master/Depends/curl)已经提供编译好的dll, 其他平台需要自己编译。
+* [protobuf](http://chaocc.wang/package/protobuf-2.6.1.zip) <br/>
+  建议使用2.6.1版本。链接为下载地址。<br/> 
+  [Windows版本](https://github.com/startalkIM/startalk_pc/tree/master/Depends/protobuf)已经提供编译好的dll, 其他平台需要自己编译。
+* [qzxing](https://github.com/ftylitak/qzxing) <br/>
+  主要用于二维码生成与识别。项目包含源码, 源码有部分修改。
+* [quazip](https://github.com/stachenov/quazip) <br/>
+  主要用于压缩、解压文件。项目包含源码, 源码有部分修改。
+* [cJson](https://github.com/DaveGamble/cJSON) <br/>
+  主要用于json处理, 项目包含源码。
+* [breakpad](https://github.com/google/breakpad) <br/>
+  主要用于崩溃反馈与分析, 项目包含源码, 源码有部分修改。
 
 #### 核心库
-LogicBase为核心库, 源码暂不开放, 使用时需要手动依赖并拷贝到运行目录。
+[LogicBase](https://github.com/startalkIM/startalk_pc/tree/master/Depends//LogicBase) 为核心库, 源码暂不开放, 使用时需要手动依赖并拷贝到运行目录。
 
 ***
 
 ## Windows
+
 ### 软件安装
 ### 编译
 ### 开发环境搭建
