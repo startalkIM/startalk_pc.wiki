@@ -11,17 +11,22 @@ issue地址: https://github.com/startalkIM/startalk/issues
     * 其他第三方库
     * 核心库
 * [Windows](#Windows)
-  * [软件安装](#软件安装)
-  * [编译](#编译)
-  * [开发环境搭建](#开发环境搭建)
+  * [软件安装](#Windows软件安装)
+  * [开发环境搭建](#Windows开发环境搭建)
+  * [编译](#Windows编译)
+
+
 * [Linux](#Linux)
-  * [软件安装](#软件安装)
-  * [编译](#编译)
-  * [开发环境搭建](#开发环境搭建)
+  * [软件安装](#Linux软件安装)
+  * [开发环境搭建](#Linux开发环境搭建)
+  * [编译](#Linux编译)
+
+
 * [MacOs](#MacOs)
-  * [软件安装](#软件安装)
-  * [编译](#编译)
-  * [开发环境搭建](#开发环境搭建)
+  * [软件安装](#MacOs软件安装)
+  * [开发环境搭建](#MacOs开发环境搭建)
+  * [编译](#MacOs编译)
+
 
 ***
 
@@ -62,26 +67,98 @@ Qt版本建议使用Qt5.9.6以及上，建议保持最新。<br/>
   主要用于崩溃反馈与分析, 项目包含源码, 源码有部分修改。
 
 #### 核心库
-[LogicBase](https://github.com/startalkIM/startalk_pc/tree/master/Depends//LogicBase) 为核心库, 源码暂不开放, 使用时需要手动依赖并拷贝到运行目录。
+[LogicBase](https://github.com/startalkIM/startalk_pc/tree/master/Depends/LogicBase) 为核心库, 源码暂不开放, 使用时需要手动依赖并拷贝到运行目录。
 
 ***
 
 ## Windows
+Windows环境主要依赖vs进行编译, 另外Windows暂不支持Debug模式, 可以使用RelWithDebInfo模式进行debug。
 
-### 软件安装
-### 编译
-### 开发环境搭建
+### Windows软件安装
+* visual studio 2017 或者 visual studio 2019 <br/>
+关于vs的版本, 2017版本和2019版本都可以。建议使用2019版本在线模式安装, 可以根据自己的需要安装需要的模块。<br/>
+核心模块: 
+  * C++核心
+  * Windows10 SDK
+  * 用于 Windows 的 C++ CMake 工具
+  * MSVC生成工具
+
+* Qt <br/>
+下载地址: https://download.qt.io/archive/qt/ <br/>
+下载 qt-opensource-windows-xxx.exe (xxx位各个版本参数)。 <br/>
+安装时建议不要同时安装x86和x64库, 选择单一版本即可。安装时请手动添加 "Qt WebEngine"、和 "Qt Network Authorization"模块。
+
+* CMake <br/>
+可以使用[CMake官方版本](https://cmake.org/download/), 但是我还是建议使用vs版本。
+
+### Windows开发环境搭建
+关于IDE, Windows环境首选vs吧, 其次是vs code、Qt Creator和Clion, Clion目前不支持代码Debug。
+* 使用vs时, 选用CMake方式打开CMakeList.txt文件。
+* 关于vs的CMake生成配置, 可以修改 CMakeSettings.json 文件。
+* 使用vs code时, 需要下载几个插件:
+  * C++
+  * CMake
+  * CMake tools
+  * Qt tools
+* 使用Qt Creator时同样需要采用CMake方式打开。
+* Clion使用时需要在设置里选择C/C++编译器。
+
+### Windows编译
+* 依赖库都在 https://github.com/startalkIM/startalk_pc/tree/master/Depends/ 下, 不需要自己编译。
+* 直接脚本编译可以参考: [build_script](https://github.com/startalkIM/startalk_pc/blob/master/build_script/window_build_x64.bat)
+* IDE编译需要注意 build target all。
+* 编译完成需要将依赖库dll全部拷贝到生成目录才可以正常运行。(拷贝依赖可以参考: [copy_depends.bat](https://github.com/startalkIM/startalk_pc/blob/master/build_script/copy_depends.bat))
+* 常见问题:
+  * 找不到Qt库的依赖
+    * 增加/修改Qt的环境变量配置
+    * 修改[CMakeList.txt](https://github.com/startalkIM/startalk_pc/blob/master/CMakeLists.txt)中Qt路径配置的 QT_HOME
+  * 无法解析Qt库部分符号
+    * Qt库依赖问题
+    * !!! 文件编码格式问题。Windows环境下如果源代码中包含中文, 建议直接将文件修改为 **gbk编码或者utf-8 with bom编码**
 
 ***
 
 ## Linux
-### 软件安装
-### 编译
-### 开发环境搭建
+Linux环境主要以Ubuntu为例。
+### Linux软件安装
+* gcc / g++
+* CMake <br/>
+如果CMake版本太低, 可能需要手动编译。手动编译版本下载地址: http://chaocc.wang/package/cmake-3.17.0-Linux-x86_64.sh
+* Qt <br/>
+最低版本要求5.9.6。
+可以使用 apt-get/yum 按模块下载, 也可以在Qt官网下载安装包。
+* uuid
+
+### Linux编译
+* 依赖库编译 <br/>
+// todo
+
+* 源码编译
+  ```
+  #进入源文件根目录
+  $ cd ${root_dir}
+  $ mkdir build
+  $ cd build
+  $ cmake -DCMAKE_BUILD_TYPE=Debug/Release .. #根据自己需要修改build版本
+  $ make
+  ```  
+
+### Linux开发环境搭建
+* 关于IDE, Linux环境可以选择vs code、Qt Creator和Clion。
 
 ***
 
 ## MacOs
-### 软件安装
-### 编译
-### 开发环境搭建
+### MacOs软件安装
+* Xcode
+* CMake
+* Qt
+* uuid
+
+### MacOs编译
+* 依赖库编译参考[Linux编译](#Linux编译)
+* 由于Qt版本问题, OS低于10.12版本不支持运行, 所以编译时也建议加编译参数 -DCMAKE_OSX_DEPLOYMENT_TARGET=10.12 或者更高版本。
+
+### MacOs开发环境搭建
+* 关于IDE, MacOs环境可以选择vs code、Qt Creator和Clion。
+
