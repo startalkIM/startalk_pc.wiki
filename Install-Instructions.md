@@ -61,7 +61,7 @@ Qt版本建议使用Qt5.9.6以及上，建议保持最新。<br/>
   主要用于二维码生成与识别。项目包含源码, 源码有部分修改。
 * [quazip](https://github.com/stachenov/quazip) <br/>
   主要用于压缩、解压文件。项目包含源码, 源码有部分修改。
-* [cJson](https://github.com/DaveGamble/cJSON) <br/>
+* [nlohmann json](https://github.com/nlohmann/json) <br/>
   主要用于json处理, 项目包含源码。
 * [breakpad](https://github.com/google/breakpad) <br/>
   主要用于崩溃反馈与分析, 项目包含源码, 源码有部分修改。
