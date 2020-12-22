@@ -125,8 +125,10 @@ Linux环境主要以Ubuntu为例。
 * CMake <br/>
 如果CMake版本太低, 可能需要手动编译。手动编译版本下载地址: http://chaocc.wang/package/cmake-3.17.0-Linux-x86_64.sh
 * Qt <br/>
-最低版本要求5.9.6。
-可以使用 apt-get/yum 按模块下载, 也可以在Qt官网下载安装包。
+最低版本要求5.9.6。 <br/>
+可以使用 apt-get/yum 按模块下载, 也可以在Qt官网下载安装包。 <br/>
+如果使用 apt-get/yum方式下载, 以下为需要安装的模块  <br/>
+`qt5-default qtwebengine5-dev qtmultimedia5-dev libqt5x11extras5-dev qtquickcontrols2-5-dev libqt5svg5-dev`
 * uuid
 
 ### Linux编译
