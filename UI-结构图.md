@@ -1,0 +1,1 @@
+![UI](https://github.com/startalkIM/startalk_pc/blob/master/github_resource/UI%E7%BB%93%E6%9E%84%E5%9B%BE.png)
