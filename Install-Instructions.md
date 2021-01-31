@@ -22,10 +22,10 @@ issue地址: https://github.com/startalkIM/startalk/issues
   * [编译](#Linux编译)
 
 
-* [MacOs](#MacOs)
-  * [软件安装](#MacOs软件安装)
-  * [开发环境搭建](#MacOs开发环境搭建)
-  * [编译](#MacOs编译)
+* [MacOS](#MacOS)
+  * [软件安装](#MacOS软件安装)
+  * [开发环境搭建](#MacOS开发环境搭建)
+  * [编译](#MacOS编译)
 
 
 ***
@@ -33,7 +33,7 @@ issue地址: https://github.com/startalkIM/startalk/issues
 ## 简介
 StarTalk PC是依赖了C++以及C++库Qt实现的一个跨平台客户端。<br/>
 * 编译工具使用CMake。<br/>
-* 框架部分采用了多模块、低耦合的结构。逻辑插件与UI插件分离，并采用EventBus进行数据传输。
+* 框架部分采用了多模块、低耦合的结构。逻辑插件与UI插件分离，并采用EventBus进行数据传输; UI部分采用了插件方式加载, 插件与插件之间通过Qt的connect进行交互, 降低彼此间的耦合度。
 * socket采用了系统级别Api。
 
 ### 依赖库
@@ -41,7 +41,7 @@ StarTalk PC是依赖了C++以及C++库Qt实现的一个跨平台客户端。<br/
 主要是使用了Qt框架的UI部分，另外部分地方使用了Qt的Thread和Http组件。<br/>
 Qt版本建议使用Qt5.9.6以及上，建议保持最新。<br/>
 关于Qt库的安装将在下面各个平台的介绍中详细描述。<br/>
-下载地址: https://download.qt.io/archive/qt/
+下载地址: https://download.qt.io/archive/qt/ (此地址可能被墙, 也可以访问国内镜像源: https://mirrors.tuna.tsinghua.edu.cn/qt/archive/qt)
 
 #### 其他第三方库
 * [EventBus](https://github.com/greenrobot/EventBus) <br/>主要用于插件间数据传输。项目中包含源码。
@@ -84,9 +84,9 @@ Windows环境主要依赖vs进行编译, 另外Windows暂不支持Debug模式, �
   * MSVC生成工具
 
 * Qt <br/>
-下载地址: https://download.qt.io/archive/qt/ <br/>
+下载地址: https://download.qt.io/archive/qt/ (清华源: https://mirrors.tuna.tsinghua.edu.cn/qt/archive/qt) <br/>
 下载 qt-opensource-windows-xxx.exe (xxx位各个版本参数)。 <br/>
-安装时建议不要同时安装x86和x64库, 选择单一版本即可。安装时请手动添加 "Qt WebEngine"、和 "Qt Network Authorization"模块。
+安装时建议不要同时安装x86和x64库, 选择单一版本即可。安装时除了核心库, 请手动添加 "Qt WebEngine"、和 "Qt Network Authorization"模块。
 
 * CMake <br/>
 可以使用[CMake官方版本](https://cmake.org/download/), 但是我还是建议使用vs版本。
@@ -133,7 +133,14 @@ Linux环境主要以Ubuntu为例。
 
 ### Linux编译
 * 依赖库编译 <br/>
-// todo
+  * 依赖包下载 <br/>
+    1. [protobuf 2.6.1](http://chaocc.wang/package/protobuf-2.6.1.zip) 
+    2. [zlib 1211](http://chaocc.wang/package/zlib1211.zip)
+    3. [openssl 1.1.1](http://chaocc.wang/package/openssl-1.1.1.tar.gz)
+    4. [curl 7.61.0](http://chaocc.wang/package/curl-7.61.0.zip)
+  * 注意事项
+    * 请按照以上顺序下载并编译, 因为彼此之间有依赖关系
+    * zlib编译为静态链接库, 其他为动态链接库(shared)
 
 * 源码编译
   ```
@@ -150,17 +157,18 @@ Linux环境主要以Ubuntu为例。
 
 ***
 
-## MacOs
-### MacOs软件安装
+## MacOS
+### MacOS软件安装
 * Xcode
-* CMake
-* Qt
+* CMake (版本 >= 10.12)
+* Qt (版本 >= 5.9.6)
 * uuid
 
-### MacOs编译
+### MacOS编译
 * 依赖库编译参考[Linux编译](#Linux编译)
 * 由于Qt版本问题, OS低于10.12版本不支持运行, 所以编译时也建议加编译参数 -DCMAKE_OSX_DEPLOYMENT_TARGET=10.12 或者更高版本。
 
-### MacOs开发环境搭建
-* 关于IDE, MacOs环境可以选择vs code、Qt Creator和Clion。
+### MacOS开发环境搭建
+* 关于IDE, MacOS环境可以选择vs code、Qt Creator和Clion。
+* 关于IDE设置可以参考[Windows开发环境搭建](#Windows开发环境搭建)
 
